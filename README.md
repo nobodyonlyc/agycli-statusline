@@ -29,12 +29,12 @@ To install or update the status line configuration automatically:
 
 1. **Clone this repository** to your target PC:
    ```bash
-   git clone git@github.com:nobodyonlyc/agycli-statusline.git
+   git clone git@github.com:nobodyonlyc/agentcli-statusline.git
    ```
 
 2. **Run the installer script** inside the cloned directory:
    ```bash
-   cd agycli-statusline
+   cd agentcli-statusline
    ./install.sh
    ```
 
