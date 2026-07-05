@@ -19,15 +19,30 @@ fi
 # 2. Check for jq dependency
 if ! command -v jq &> /dev/null; then
     echo "⚠️  Warning: 'jq' command is not installed. The status line requires 'jq' to parse data."
-    echo "   Please install it using your package manager (e.g., 'sudo apt install jq' or 'brew install jq')."
+    if [[ "$OSTYPE" == "darwin"* ]]; then
+        echo "   Please install it using Homebrew: brew install jq"
+    else
+        echo "   Please install it using your package manager (e.g., 'sudo apt install jq' or 'sudo dnf install jq')."
+    fi
 else
     echo "✔ Dependency 'jq' is installed"
 fi
 
 # 3. Update ~/.gemini/antigravity-cli/settings.json
 echo "Updating Antigravity CLI configuration..."
+
+PYTHON_CMD=""
 if command -v python3 &> /dev/null; then
-    python3 -c '
+    PYTHON_CMD="python3"
+elif command -v python &> /dev/null; then
+    # Verify python version can parse JSON
+    if python -c "import json" &> /dev/null; then
+        PYTHON_CMD="python"
+    fi
+fi
+
+if [ -n "$PYTHON_CMD" ]; then
+    "$PYTHON_CMD" -c '
 import json
 import os
 import sys
@@ -62,7 +77,7 @@ with open(settings_file, "w") as f:
 print("✔ Successfully configured settings.json!")
 ' "$STATUSLINE_PATH"
 else
-    echo "❌ Error: python3 is required to update settings.json safely, but it was not found."
+    echo "❌ Error: python/python3 is required to update settings.json safely, but it was not found."
     echo "Please manually add the following to ~/.gemini/antigravity-cli/settings.json:"
     echo "{"
     echo "  \"statusLine\": {"
