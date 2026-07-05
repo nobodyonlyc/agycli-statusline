@@ -20,30 +20,22 @@ Example output:
 
 - `bash` (4.0+)
 - `jq` (JSON processor)
+- `python3` (for automated configuration installation)
 - An ANSI-color-capable terminal
 
 ## Installation
+
+To install or update the status line configuration automatically:
 
 1. **Clone this repository** to your target PC:
    ```bash
    git clone git@github.com:nobodyonlyc/agycli-statusline.git
    ```
 
-2. **Make the script executable**:
+2. **Run the installer script** inside the cloned directory:
    ```bash
-   chmod +x /path/to/agycli-statusline/statusline.sh
+   cd agycli-statusline
+   ./install.sh
    ```
 
-3. **Configure the Antigravity CLI**:
-   Open or create your Antigravity CLI settings file at `~/.gemini/antigravity-cli/settings.json` and add the `"statusLine"` block:
-
-   ```json
-   {
-     "statusLine": {
-       "type": "command",
-       "command": "/path/to/agycli-statusline/statusline.sh",
-       "enabled": true
-     }
-   }
-   ```
-   *(Be sure to replace `/path/to/agycli-statusline/statusline.sh` with the actual absolute path to where you cloned/placed the script on your machine.)*
+The script will automatically make `statusline.sh` executable, verify your dependencies, and configure your `~/.gemini/antigravity-cli/settings.json` file.
